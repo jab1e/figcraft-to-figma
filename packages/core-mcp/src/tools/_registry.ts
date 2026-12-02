@@ -122,6 +122,9 @@ export const GENERATED_BRIDGE_TOOLS = new Set([
   'create_page',
   'rename_page',
   'delete_node',
+  'get_canvas_grid',
+  'create_slide',
+  'create_slide_row',
 ]);
 
 /** Hand-written custom flat tools that keep bespoke MCP logic. */
@@ -175,6 +178,7 @@ export const GENERATED_CUSTOM_TOOLS = new Set([
   'commit_changes',
   'discard_changes',
   'list_staged',
+  'export_to_file',
 ]);
 
 /** All tools that modify the Figma document (union of create + edit). */
@@ -243,6 +247,9 @@ export const GENERATED_WRITE_TOOLS = new Set([
   'stage_changes',
   'commit_changes',
   'discard_changes',
+  'create_slide',
+  'create_slide_row',
+  'export_to_file',
 ]);
 
 /**
@@ -282,6 +289,9 @@ export const GENERATED_CREATE_TOOLS = new Set([
   'connect_screens',
   'verify_design',
   'create_page',
+  'create_slide',
+  'create_slide_row',
+  'export_to_file',
 ]);
 
 /**
@@ -465,6 +475,15 @@ export const GENERATED_TOOLSETS: Record<string, { description: string; tools: st
       'list_staged',
     ],
   },
+  'slides': {
+    description: "Figma Slides — inspect canvas grid, create native slides/rows, and export presentations to local PDF files.",
+    tools: [
+      'get_canvas_grid',
+      'create_slide',
+      'create_slide_row',
+      'export_to_file',
+    ],
+  },
 };
 
 /** Toolset descriptions for display */
@@ -480,6 +499,7 @@ export const GENERATED_TOOLSET_DESCRIPTIONS: Record<string, string> = {
   'lint': "Granular lint — individual check, fix, rules list, compliance report (beyond lint_fix_all).",
   'auth': "Figma OAuth — login, logout, check auth status.",
   'pages': "Page management — create and rename pages.",
+  'slides': "Figma Slides — inspect canvas grid, create native slides/rows, and export presentations to local PDF files.",
   'staging': "Staged workflow — preview changes before finalizing. Stage, commit, discard, and list staged nodes.",
   'debug': "Debug tools — execute arbitrary JS in the Plugin sandbox. Not available by default; use load_toolset('debug') to enable.",
 };
@@ -490,6 +510,7 @@ export const GENERATED_TOOLSET_QUICKSTART: Record<string, string> = {
   'tokens': "sync_tokens({ filePath: \"path/to/tokens.json\" }) to sync DTCG tokens to Figma.",
   'styles': "Write tools enabled. styles_ep is already available (core) — use styles_ep(method: \"list\") to browse. This toolset adds write operations: register_library_styles, etc.",
   'components-advanced': "components(method: \"list\") to list local components.",
+  'slides': "get_canvas_grid() to inspect the presentation grid, create_slide() to append a native 1920x1080 slide, export_to_file({ nodeId: \"<SLIDE_GRID_ID>\" }) to export PDF locally.",
 };
 
 /** Endpoint method-level access control mapping */

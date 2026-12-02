@@ -38,6 +38,7 @@ import { registerCreationGuide } from './creation-guide.js';
 import { registerEndpointTools } from './endpoints.js';
 import { registerExecuteJsTools } from './execute-js.js';
 import { registerExportTools } from './export.js';
+import { registerExportFileTools } from './export-file.js';
 import { registerHelpTool } from './help.js';
 import { registerHtmlImportTools } from './html-import.js';
 import { registerIconTools } from './iconify.js';
@@ -239,6 +240,7 @@ export function registerAllTools(server: McpServer, bridge: Bridge): void {
   registerGeneratedTools(server, bridge, { include: GENERATED_BRIDGE_TOOLS });
   registerLibraryStyleTools(server, bridge);
   registerExportTools(server, bridge);
+  registerExportFileTools(server, bridge);
   registerTokenTools(server, bridge);
   registerStorageTools(server, bridge);
   registerWriteStyleTools(server, bridge);

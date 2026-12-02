@@ -14,6 +14,7 @@ import { registerDesignSystemBuildHandlers } from './handlers/design-system-buil
 // ─── P7 handlers (execute JS) ───
 import { registerExecuteJsHandler } from './handlers/execute-js.js';
 import { registerExportHandlers } from './handlers/export.js';
+import { registerExportTransferHandlers } from './handlers/export-transfer.js';
 // ─── P5b handlers (icon SVG) ───
 import { registerIconSvgHandler } from './handlers/icon-svg.js';
 // ─── P5 handlers (image/vector) ───
@@ -31,6 +32,7 @@ import { registerScanHandlers } from './handlers/scan.js';
 // ─── P8 handlers (design system search) ───
 import { registerSearchDesignSystemHandler } from './handlers/search-design-system.js';
 import { registerSelectionHandlers } from './handlers/selection.js';
+import { registerSlideHandlers } from './handlers/slides.js';
 // ─── Staging handlers ───
 import { clearStagedCache, registerStagingHandlers } from './handlers/staging.js';
 import { registerStorageHandlers } from './handlers/storage.js';
@@ -59,6 +61,7 @@ registerVariableHandlers();
 registerStyleHandlers();
 registerLibraryHandlers();
 registerExportHandlers();
+registerExportTransferHandlers();
 registerWriteNodeHandlers();
 registerCreateHandlers();
 registerInstanceHandlers();
@@ -68,6 +71,7 @@ registerComponentHandlers();
 registerStorageHandlers();
 registerPageHandlers();
 registerSelectionHandlers();
+registerSlideHandlers();
 registerLintHandlers();
 registerAnnotationHandlers();
 registerPrototypeHandlers();
@@ -584,6 +588,11 @@ const SKIP_FOCUS = new Set([
   'join_channel',
   'text_scan',
   'save_version_history',
+  'get_canvas_grid',
+  'export_resolve_targets',
+  'export_file_start',
+  'export_file_chunk',
+  'export_file_release',
 ]);
 
 function extractNodeIds(result: unknown, params: Record<string, unknown>): string[] {

@@ -2,7 +2,7 @@
   "name": "FigCraft",
   "id": "figcraft-plugin",
   "api": "1.0.0",
-  "editorType": ["figma"],
+  "editorType": ["figma", "slides"],
   "permissions": ["teamlibrary"],
   "networkAccess": {
     "allowedDomains": [

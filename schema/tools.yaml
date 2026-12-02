@@ -7870,6 +7870,7 @@ _toolset_descriptions:
   lint: "Granular lint — individual check, fix, rules list, compliance report (beyond lint_fix_all)."
   auth: "Figma OAuth — login, logout, check auth status."
   pages: "Page management — create and rename pages."
+  slides: "Figma Slides — inspect canvas grid, create native slides/rows, and export presentations to local PDF files."
   staging: "Staged workflow — preview changes before finalizing. Stage, commit, discard, and list staged nodes."
   debug: "Debug tools — execute arbitrary JS in the Plugin sandbox. Not available by default; use load_toolset('debug') to enable."
 
@@ -7880,3 +7881,4 @@ _toolset_quickstart:
   tokens: 'sync_tokens({ filePath: "path/to/tokens.json" }) to sync DTCG tokens to Figma.'
   styles: 'Write tools enabled. styles_ep is already available (core) — use styles_ep(method: "list") to browse. This toolset adds write operations: register_library_styles, etc.'
   components-advanced: 'components(method: "list") to list local components.'
+  slides: 'get_canvas_grid() to inspect the presentation grid, create_slide() to append a native 1920x1080 slide, export_to_file({ nodeId: "<SLIDE_GRID_ID>" }) to export PDF locally.'

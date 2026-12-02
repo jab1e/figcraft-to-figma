@@ -1,0 +1,69 @@
+# Native Figma Slides management and chunked local PDF export tools.
+
+get_canvas_grid:
+  description: >-
+    Read the current Figma Slides presentation grid via figma.getCanvasGrid().
+    Returns structured row/column metadata for all native SLIDE nodes without mutating the document.
+  toolset: slides
+  write: false
+  handler: bridge
+  params: {}
+
+create_slide:
+  description: >-
+    Create a new native Figma Slide (1920x1080) using figma.createSlide(row?, col?).
+    Appends to the end of the presentation when row and col are omitted.
+  toolset: slides
+  write: true
+  access: create
+  handler: bridge
+  params:
+    name:
+      type: string
+      description: Optional name for the new native Slide
+    row:
+      type: number
+      description: Optional non-negative integer row index in the Slide Grid
+    col:
+      type: number
+      description: Optional non-negative integer column index within the specified row (requires row)
+
+create_slide_row:
+  description: >-
+    Create a new native Figma Slide Row inside the Slide Grid using figma.createSlideRow(row?).
+    Does not automatically create a Slide inside the row.
+  toolset: slides
+  write: true
+  access: create
+  handler: bridge
+  params:
+    name:
+      type: string
+      description: Optional name for the new Slide Row
+    row:
+      type: number
+      description: Optional non-negative integer row index in the Slide Grid
+
+export_to_file:
+  description: >-
+    Export a native Figma Slides target (SLIDE_GRID, SLIDE_ROW, or SLIDE) as a multi-page PDF
+    (one 16:9 page per included Slide) written locally to ~/Downloads/FigCraft Exports. Returns metadata only.
+  toolset: slides
+  write: true
+  access: create
+  handler: custom
+  params:
+    nodeId:
+      type: string
+      required: true
+      description: Target SLIDE_GRID, SLIDE_ROW, or SLIDE node ID to export
+    format:
+      type: enum
+      values: [PDF]
+      description: "Export format (default: PDF)"
+    filename:
+      type: string
+      description: Optional output filename (no path separators or ".."; .pdf extension enforced)
+    includeSkippedSlides:
+      type: boolean
+      description: "Include Slides marked as isSkippedSlide (default: false)"

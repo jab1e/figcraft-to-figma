@@ -1192,6 +1192,49 @@ export function registerGeneratedTools(
   );
   }
 
+  if (shouldRegisterGeneratedTool(include, 'get_canvas_grid')) {
+    server.tool(
+    'get_canvas_grid',
+    "Read the current Figma Slides presentation grid via figma.getCanvasGrid(). Returns structured row/column metadata for all native SLIDE nodes without mutating the document.",
+    {},
+    async (params) => {
+      const result = await bridge.request('get_canvas_grid', {}, undefined, 'get_canvas_grid', false);
+      return jsonResponse(result);
+    },
+  );
+  }
+
+  if (shouldRegisterGeneratedTool(include, 'create_slide')) {
+    server.tool(
+    'create_slide',
+    "Create a new native Figma Slide (1920x1080) using figma.createSlide(row?, col?). Appends to the end of the presentation when row and col are omitted.",
+    {
+      name: z.string().optional().describe("Optional name for the new native Slide"),
+      row: z.number().optional().describe("Optional non-negative integer row index in the Slide Grid"),
+      col: z.number().optional().describe("Optional non-negative integer column index within the specified row (requires row)"),
+    },
+    async ({ name, row, col }) => {
+      const result = await bridge.request('create_slide', { name, row, col }, undefined, 'create_slide', true);
+      return jsonResponse(result);
+    },
+  );
+  }
+
+  if (shouldRegisterGeneratedTool(include, 'create_slide_row')) {
+    server.tool(
+    'create_slide_row',
+    "Create a new native Figma Slide Row inside the Slide Grid using figma.createSlideRow(row?). Does not automatically create a Slide inside the row.",
+    {
+      name: z.string().optional().describe("Optional name for the new Slide Row"),
+      row: z.number().optional().describe("Optional non-negative integer row index in the Slide Grid"),
+    },
+    async ({ name, row }) => {
+      const result = await bridge.request('create_slide_row', { name, row }, undefined, 'create_slide_row', true);
+      return jsonResponse(result);
+    },
+  );
+  }
+
 }
 
 // ─── Endpoint Zod Schemas ───
