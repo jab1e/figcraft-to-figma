@@ -1,0 +1,15 @@
+[package]
+name = "figcraft-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap.workspace = true
+figcraft-bridge = { path = "../figcraft-bridge" }
+figcraft-pdf = { path = "../figcraft-pdf" }
+figcraft-relay = { path = "../figcraft-relay" }
+figcraft-schema = { path = "../figcraft-schema" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

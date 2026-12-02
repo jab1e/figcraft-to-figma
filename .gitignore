@@ -19,3 +19,4 @@ reports/benchmarks/
 coverage/
 .tmp/
 Vibma-main/
+/target/
